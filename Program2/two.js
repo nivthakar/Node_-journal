@@ -1,3 +1,4 @@
+//URL Routing Example Handle different URLs (e.g., /home, /about) using http module.
 const http = require('http');
 
 const server = http.createServer((req, res) => {
