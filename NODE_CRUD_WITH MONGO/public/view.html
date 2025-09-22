@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Records</title>
+</head>
+<body>
+  <h2>All Records</h2>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>City</th>
+      </tr>
+    </thead>
+    <tbody id="records"></tbody>
+  </table>
+  <br>
+  <a href="/">⬅ Back to Form</a>
+
+  <script>
+    // Fetch records from API
+    fetch("/api/users")
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.getElementById("records");
+        tbody.innerHTML = data.map(u =>
+          `<tr><td>${u.name}</td><td>${u.city}</td></tr>`
+        ).join("");
+      })
+      .catch(err => console.error("Error:", err));
+  </script>
+</body>
+</html>

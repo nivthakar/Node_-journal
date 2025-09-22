@@ -1,0 +1,5 @@
+npm init -y 
+npm i express@5.0.1
+npm i mongodb
+npm i mongoose@7.0.3
+npm install express body-parser
