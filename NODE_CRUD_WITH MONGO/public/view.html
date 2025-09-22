@@ -10,6 +10,7 @@
       <tr>
         <th>Name</th>
         <th>City</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody id="records"></tbody>
@@ -18,16 +19,40 @@
   <a href="/">⬅ Back to Form</a>
 
   <script>
-    // Fetch records from API
-    fetch("/api/users")
-      .then(res => res.json())
-      .then(data => {
-        const tbody = document.getElementById("records");
-        tbody.innerHTML = data.map(u =>
-          `<tr><td>${u.name}</td><td>${u.city}</td></tr>`
-        ).join("");
-      })
-      .catch(err => console.error("Error:", err));
+    // Load all records
+    function loadRecords() {
+      fetch("/api/users")
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById("records");
+          tbody.innerHTML = data.map(u => `
+            <tr>
+              <td>${u.name}</td>
+              <td>${u.city}</td>
+              <td>
+                <button onclick="deleteRecord('${u._id}')">Delete</button>
+              </td>
+            </tr>
+          `).join("");
+        })
+        .catch(err => console.error("Error:", err));
+    }
+
+    // Delete record by ID
+    function deleteRecord(id) {
+      if (confirm("Are you sure you want to delete this record?")) {
+        fetch("/api/users/" + id, { method: "DELETE" })
+          .then(res => res.json())
+          .then(msg => {
+            alert(msg.message);
+            loadRecords(); // refresh table
+          })
+          .catch(err => console.error("Error:", err));
+      }
+    }
+
+    // Load records on page load
+    loadRecords();
   </script>
 </body>
 </html>
